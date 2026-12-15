@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9523
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.footwearleatherrepair.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9523")
+  (:iri-base "https://itonami.cloud/ns/footwear-leather-repair#")
+
+  (class :footwear-leather-repair/RepairItem
+    (:extends [:kotoba/Resource])
+    (:implements [:footwear-leather-repair/DomainGovernedArtifact])
+    (:primary-key :footwear-leather-repair/entityId)
+    (:required [:footwear-leather-repair/entityId :footwear-leather-repair/itemId :footwear-leather-repair/itemType :footwear-leather-repair/material :footwear-leather-repair/brand :footwear-leather-repair/intakeTimestamp :footwear-leather-repair/conditionNotes])
+    (:invariant "A RepairItem must transition through all defined RepairPhases in strict order (diagnosis → disassembly → repair → finishing → quality-check)")
+    (:meaning "governor"))
+
+  (class :footwear-leather-repair/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:footwear-leather-repair/DomainGovernedArtifact])
+    (:primary-key :footwear-leather-repair/entityId)
+    (:required [:footwear-leather-repair/entityId :footwear-leather-repair/assessmentId :footwear-leather-repair/jurisdiction :footwear-leather-repair/safetyRating :footwear-leather-repair/authenticityRating :footwear-leather-repair/assessmentTimestamp :footwear-leather-repair/regulatoryNotes])
+    (:invariant "No RepairItem may proceed past the diagnosis phase unless its RegulatoryAssessment has a safetyRating of 'pass' or 'conditional'; items with")
+    (:meaning "invariant"))
+
+  (class :footwear-leather-repair/RepairPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:footwear-leather-repair/DomainGovernedArtifact])
+    (:primary-key :footwear-leather-repair/entityId)
+    (:required [:footwear-leather-repair/entityId :footwear-leather-repair/phaseId :footwear-leather-repair/phaseName :footwear-leather-repair/startedAt :footwear-leather-repair/completedAt :footwear-leather-repair/isCompleted :footwear-leather-repair/durationMinutes])
+    (:invariant "A RepairItem with an authenticityRating of 'counterfeit' in its RegulatoryAssessment must be flagged and excluded from the standard repair p")
+    (:meaning "invariant"))
+
+  (class :footwear-leather-repair/RepairOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:footwear-leather-repair/DomainGovernedArtifact])
+    (:primary-key :footwear-leather-repair/entityId)
+    (:required [:footwear-leather-repair/entityId :footwear-leather-repair/operatorId :footwear-leather-repair/operatorName :footwear-leather-repair/certificationLevel :footwear-leather-repair/specializations :footwear-leather-repair/activeSince :footwear-leather-repair/isActive])
+    (:invariant "A RepairOperator may only be assigned to a RepairItem if their certificationLevel is at least 'senior' for items with brand-authenticity con")
+    (:meaning "invariant"))
+
+  (class :footwear-leather-repair/ReturnRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:footwear-leather-repair/DomainGovernedArtifact])
+    (:primary-key :footwear-leather-repair/entityId)
+    (:required [:footwear-leather-repair/entityId :footwear-leather-repair/returnId :footwear-leather-repair/returnTimestamp :footwear-leather-repair/postRepairSafetyScreen :footwear-leather-repair/postRepairAuthenticityScreen :footwear-leather-repair/returnNotes :footwear-leather-repair/totalRepairCost])
+    (:invariant "Every state transition on any RepairItem, RegulatoryAssessment, RepairPhase, or ReturnRecord must produce an immutable audit ledger entry ti")
+    (:meaning "governor"))
+
+  (class :footwear-leather-repair/ShopGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:footwear-leather-repair/DomainGovernedArtifact])
+    (:primary-key :footwear-leather-repair/entityId)
+    (:required [:footwear-leather-repair/entityId :footwear-leather-repair/governorId :footwear-leather-repair/governorName :footwear-leather-repair/policyVersion :footwear-leather-repair/lastAuditTimestamp :footwear-leather-repair/isEnforcing :footwear-leather-repair/maxConcurrentRepairs])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The governance entity that oversees repair operations, enforces phase transitions, and maintains the audit ledger for the shop."))
+
+  (relation :footwear-leather-repair/hasRegulatoryAssessment
+    (:from :footwear-leather-repair/RepairItem)
+    (:to :footwear-leather-repair/RegulatoryAssessment)
+    (:foreign-key :footwear-leather-repair/entityId))
+
+  (relation :footwear-leather-repair/hasRepairPhase
+    (:from :footwear-leather-repair/RepairItem)
+    (:to :footwear-leather-repair/RepairPhase)
+    (:foreign-key :footwear-leather-repair/entityId))
+
+  (relation :footwear-leather-repair/assignedToOperator
+    (:from :footwear-leather-repair/RepairItem)
+    (:to :footwear-leather-repair/RepairOperator)
+    (:foreign-key :footwear-leather-repair/entityId))
+
+  (relation :footwear-leather-repair/hasReturnRecord
+    (:from :footwear-leather-repair/RepairItem)
+    (:to :footwear-leather-repair/ReturnRecord)
+    (:foreign-key :footwear-leather-repair/entityId))
+
+  (relation :footwear-leather-repair/governedShop
+    (:from :footwear-leather-repair/RepairItem)
+    (:to :footwear-leather-repair/ShopGovernor)
+    (:foreign-key :footwear-leather-repair/entityId))
+
+  (action :footwear-leather-repair/register-repair-item
+    (:target :footwear-leather-repair/RepairItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new RepairItem record when an item is physically received at the shop, capturing material, brand, and condition data."))
+
+  (action :footwear-leather-repair/initiate-regulatory-assessment
+    (:target :footwear-leather-repair/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a RegulatoryAssessment record for a repair item, triggering jurisdiction-specific consumer-product-safety and brand-authenticity evaluation."))
+
+  (action :footwear-leather-repair/advance-repair-phase
+    (:target :footwear-leather-repair/RepairPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a RepairPhase from in-progress to completed, enforcing the governor's phase-ordering rules and recording completion timestamp."))
+
+  (action :footwear-leather-repair/assign-repair-operator
+    (:target :footwear-leather-repair/RepairOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Links a qualified RepairOperator to a RepairItem based on certification level and specialization matching."))
+
+  (action :footwear-leather-repair/process-item-return
+    (:target :footwear-leather-repair/ReturnRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a ReturnRecord after post-repair safety and brand-authenticity screening, finalizing the repair lifecycle and recording total cost."))
+
+  (action :footwear-leather-repair/update-shop-governor-policy
+    (:target :footwear-leather-repair/ShopGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the governance policy version and enforcement settings on the ShopGovernor, triggering an audit ledger entry."))
+
+)

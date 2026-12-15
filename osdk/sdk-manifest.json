@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-952-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9523",
+  "ontologySha256": "d534095423558082f3e566a7bcacfa476f0e6a01e4ae49c05b790e0ba97ce5af",
+  "ontologyMetadataSha256": "a5e2fc84889d6327ef0266c71ce3e39ec5006dd6dc13b4bde38c08e258e7251b",
+  "sdkTreeSha256": "edf4a61a60c41575cd8497f3f478730e3ccbbe576625622d85d41d1be5cb9725",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d4c337d9b25f896bd7e1b55bc4c557722f2004a9b4336bfb7e3a611965fc0ec8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c7ed60df599499eec3866961c081e1a72ad6b6a0434bf86217edf515f9ecb8dc"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "23ae03eab7c15ed1ef9d1b660994a457ab517d54536362b9b4ad85b81569c1d3"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceRepairPhase.ts",
+      "sha256": "21a47a6ebb53529456a8687968355be202f9a9231087afafeea702882bbe2aeb"
+    },
+    {
+      "path": "sdk/ontology/actions/assignRepairOperator.ts",
+      "sha256": "feb1fa6e8fdfac86e832b9d8d8b97063d4926dc097d66511d9f1348e3019c542"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateRegulatoryAssessment.ts",
+      "sha256": "5d49de772126eb1b590ba152f2b9c2ae04775a2149a03f5ddff1e245b133db0a"
+    },
+    {
+      "path": "sdk/ontology/actions/processItemReturn.ts",
+      "sha256": "0d1b7ff90e40f8f2145682e0f7b76c935f3a4ba34f2a03aa1b21d20efe8a9444"
+    },
+    {
+      "path": "sdk/ontology/actions/registerRepairItem.ts",
+      "sha256": "1274cd441d59a0c41af8ff4da5c56e22edfc90c14631e495d560dea22df89f33"
+    },
+    {
+      "path": "sdk/ontology/actions/updateShopGovernorPolicy.ts",
+      "sha256": "3850c65fe122efc0182c89f6b5913a626ea1bcd029247c6a1825a9f1a7b1ffc7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "363abf0f2936df65a67ede112ed6fcecb1a77a85d8dba06710752334793a3514"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a025574b7c5ce033222a91f38ec0d316abb9e8099fdbce6f3b8c927f59cc0679"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "288804dc41fe35c499a9ca2cf94915eb682ed03c47727cefe96735e20effebad"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairItem.ts",
+      "sha256": "977ff451736c4b0bab3f76c1b941775ea430b2d159c8bb364d9775224263af2c"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairOperator.ts",
+      "sha256": "dd99141c5cfff99969a9fa9afe7d711c94f3425db54d045352a57a5d926d60df"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairPhase.ts",
+      "sha256": "f11ce1f247b96b255a6062c6b9e9a537b8290953966a1a0e15650550ce4f89d0"
+    },
+    {
+      "path": "sdk/ontology/objects/ReturnRecord.ts",
+      "sha256": "58bcd69701c5a123ee17758932df922120c5ef41171aa7a7850a0819c686181b"
+    },
+    {
+      "path": "sdk/ontology/objects/ShopGovernor.ts",
+      "sha256": "f88a3ef109952849bd0cd791be3e5c61b3ddb1a83a7ce96ed2670b4e762a8b3a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
