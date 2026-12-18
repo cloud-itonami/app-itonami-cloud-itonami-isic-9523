@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RepairItem } from './RepairItem.js';
+import type { Isic9523SchemeEntry } from './Isic9523SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ShopGovernor {
+export namespace Isic9523Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'governorName'
-    | 'isEnforcing'
-    | 'lastAuditTimestamp'
-    | 'maxConcurrentRepairs'
-    | 'policyVersion'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governingShop: $SingleLinkAccessor<RepairItem>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9523SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace ShopGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +70,39 @@ export namespace ShopGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorName'
+     *   display name: 'ReceiptId'
      */
-    readonly governorName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforcing'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isEnforcing: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly lastAuditTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxConcurrentRepairs'
+     *   display name: 'SchemeEntryId'
      */
-    readonly maxConcurrentRepairs: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyVersion'
+     *   display name: 'StorageBackend'
      */
-    readonly policyVersion: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ShopGovernor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ShopGovernor, ShopGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9523Receipt, Isic9523Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShopGovernor.Props = keyof ShopGovernor.Props,
-  > = $Osdk.Instance<ShopGovernor, OPTIONS, K>;
+    K extends keyof Isic9523Receipt.Props = keyof Isic9523Receipt.Props,
+  > = $Osdk.Instance<Isic9523Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShopGovernor.Props = keyof ShopGovernor.Props,
+    K extends keyof Isic9523Receipt.Props = keyof Isic9523Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ShopGovernor extends $ObjectTypeDefinition {
+export interface Isic9523Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ShopGovernor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9523Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ShopGovernor.ObjectSet;
-    props: ShopGovernor.Props;
-    linksType: ShopGovernor.Links;
-    strictProps: ShopGovernor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ShopGovernor';
-    description: 'The governance entity that oversees repair operations, enforces phase transitions, and maintains the audit ledger for the shop.';
-    displayName: 'Shop Governor';
+    objectSet: Isic9523Receipt.ObjectSet;
+    props: Isic9523Receipt.Props;
+    linksType: Isic9523Receipt.Links;
+    strictProps: Isic9523Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9523Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9523.';
+    displayName: 'ISIC-9523 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface ShopGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingShop: $ObjectMetadata.Link<RepairItem, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9523SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface ShopGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +205,39 @@ export interface ShopGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorName'
+       *   display name: 'ReceiptId'
        */
-      governorName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforcing'
+       *   display name: 'RepositoryAnchorId'
        */
-      isEnforcing: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditTimestamp'
+       *   display name: 'RootCid'
        */
-      lastAuditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxConcurrentRepairs'
+       *   display name: 'SchemeEntryId'
        */
-      maxConcurrentRepairs: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyVersion'
+       *   display name: 'StorageBackend'
        */
-      policyVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ShopGovernor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ShopGovernor';
+    rid: 'ri.Isic9523Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ShopGovernor = {
+export const Isic9523Receipt = {
   type: 'object',
-  apiName: 'ShopGovernor',
+  apiName: 'Isic9523Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ShopGovernor',
+    rid: 'ri.Isic9523Receipt',
   },
-} satisfies ShopGovernor & { internalDoNotUseMetadata: { rid: string } } as ShopGovernor;
+} satisfies Isic9523Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9523Receipt;
